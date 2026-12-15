@@ -3,18 +3,9 @@ import pytest
 import unittest
 import sys
 import os
-
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions
-
 from POM.ProductsPage import ProductsPage
 from Utils.BaseClass import BaseClass
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
-from colorama import Fore, Back, Style
-from Utils import utils as utils
 from POM.HomePage import HomePage
 from POM.LoginPage import LoginPage
 

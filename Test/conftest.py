@@ -5,10 +5,12 @@ import base64
 import pytest
 import pytest_html
 from selenium import webdriver
+
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
 from Utils import utils
 from allure_commons.types import AttachmentType
+from Utils.BaseClass import BaseClass
 import allure
 
 
@@ -26,13 +28,31 @@ def test_setup(request):
 
     if browser == "chrome":
         options = Options()
+        options.add_argument("--incognito")
         options.add_experimental_option("useAutomationExtension", False)
         options.add_experimental_option("excludeSwitches", ['enable-automation'])
-        options.add_experimental_option("prefs", {
-            "credentials_enable_service": False,
-            "profile.password_manager_enabled": False
-        })
+        options.add_experimental_option(
+            "prefs", {
+                "credentials_enable_service": False,
+                "profile.password_manager_enabled": False
+            }
+        )
+
         driver = webdriver.Chrome(options=options)
+
+        driver.execute_cdp_cmd("Network.enable", {})
+
+        driver.execute_cdp_cmd(
+            "Network.setBlockedURLs", {
+                "urls": [
+                    "*doubleclick.net/*",
+                    "*googlesyndication.com/*",
+                    "*googleadservices.com/*",
+                    "*googletagservices.com/*",
+                    "*adservice.google.com/*"
+                ]
+            }
+        )
 
     elif browser == "firefox":
         options = FirefoxOptions()
@@ -43,6 +63,8 @@ def test_setup(request):
     driver.maximize_window()
     driver.get(utils.URL)
     request.cls.driver = driver
+    # Cerrar consentimiento si aparece
+    BaseClass.accept_consent(driver)
     yield
     driver.quit()
 
@@ -98,5 +120,8 @@ def _capture_screenshot(screenshot, name):
         file.write(screenshot)
     return final_path
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> b671c97 (ultimos cambios para actualizar framework y locadores)

@@ -3,21 +3,11 @@ import pytest
 import unittest
 import sys
 import os
-
-from POM.ConfirmationPage import ConfirmationPage
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
-from colorama import Fore, Back, Style
-from Utils import utils as utils
 from POM.HomePage import HomePage
 from POM.LoginPage import LoginPage
 from Utils.BaseClass import BaseClass
 from POM.ProductsPage import ProductsPage
-from POM.ViewCartPage import ViewCartPage
-from POM.CartPage import CartPage
-from POM.CheckoutPage import CheckoutPage
-from POM.PaymentPage import PaymentPage
 
 
 class TestShowsCategoryWomenOption(BaseClass):

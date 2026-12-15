@@ -3,17 +3,8 @@ import pytest
 import unittest
 import sys
 import os
-
-from selenium.webdriver import ActionChains
-from selenium.webdriver.common.by import By
-
-from POM.CartPage import CartPage
 from POM.ProductsPage import ProductsPage
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
-from colorama import Fore, Back, Style
-from Utils import utils as utils
 from POM.HomePage import HomePage
 from POM.LoginPage import LoginPage
 from Utils.BaseClass import BaseClass
@@ -24,9 +15,9 @@ class TestCountAllProducts(BaseClass):
     def test_CountAll_Products(self):
         driver = self.driver
         hp = HomePage(driver)
-        time.sleep(3)
+        time.sleep(1)
         hp.select_SignIn()
-        time.sleep(3)
+        time.sleep(1)
         lp = LoginPage(driver)
         self.driver.execute_script("window.scrollTo(0, 600)")
         lp.do_Login("gonzalo.molina@darwoft.com", "Maestruli10")

@@ -4,6 +4,7 @@ from selenium.webdriver.support.select import Select
 import time
 
 
+
 class ProductsPageLocators:
     searchBox = (By.ID, "search_product")
     menTshirtbox = (By.CSS_SELECTOR, "div>div:nth-child(4)>div")
@@ -30,7 +31,6 @@ class ProductsPage:
 
     def __init__(self, driver):
         self.driver = driver
-
 
     def verify_SearchBox(self):
         return self.driver.find_element(*ProductsPageLocators.searchBox)

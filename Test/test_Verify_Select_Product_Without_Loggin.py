@@ -3,9 +3,6 @@ import pytest
 import unittest
 import sys
 import os
-
-from POM.ConfirmationPage import ConfirmationPage
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
 import json
 from colorama import Fore, Back, Style
@@ -16,8 +13,7 @@ from Utils.BaseClass import BaseClass
 from POM.ProductsPage import ProductsPage
 from POM.ViewCartPage import ViewCartPage
 from POM.CartPage import CartPage
-from POM.CheckoutPage import CheckoutPage
-from POM.PaymentPage import PaymentPage
+
 
 
 class TestSelectProductWithLoggin(BaseClass):

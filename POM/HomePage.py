@@ -6,6 +6,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.select import Select
 
 
+
 class HomePageLocators:
     signInlink = (By.CSS_SELECTOR, "#header ul>li:nth-child(4)>a")
     logoutLink = (By.CSS_SELECTOR, "div.col-sm-8>div>ul>li:nth-child(4)>a")
@@ -43,7 +44,6 @@ class HomePage:
     def __init__(self, driver):
         self.driver = driver
 
-
     def select_SignIn(self):
         self.driver.find_element(*HomePageLocators.signInlink).click()
 
@@ -69,6 +69,7 @@ class HomePage:
 
     def select_Products(self):
         self.driver.find_element(*HomePageLocators.productsLink).click()
+
 
     def scrollDownUntilBrandProducts(self):
         hover = ActionChains(self.driver).move_to_element(self.driver.find_element(*HomePageLocators.brandsTitle))

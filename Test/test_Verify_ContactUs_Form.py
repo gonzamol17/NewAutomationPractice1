@@ -3,14 +3,9 @@ import pytest
 import unittest
 import sys
 import os
-
-
 from POM.ContactUsPage import ContactUsPage
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-
 from POM.HomePage import HomePage
-
 from Utils.BaseClass import BaseClass
 
 

@@ -3,14 +3,9 @@ import pytest
 import unittest
 import sys
 import os
-
-from POM.CartPage import CartPage
 from POM.ProductsPage import ProductsPage
-
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
 from colorama import Fore, Back, Style
-from Utils import utils as utils
 from POM.HomePage import HomePage
 from POM.LoginPage import LoginPage
 from Utils.BaseClass import BaseClass
