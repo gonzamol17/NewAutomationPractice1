@@ -64,7 +64,7 @@ def test_setup(request):
     driver.get(utils.URL)
     request.cls.driver = driver
     # Cerrar consentimiento si aparece
-    BaseClass.accept_consent(driver)
+    #BaseClass.accept_consent(driver)
     yield
     driver.quit()
 
