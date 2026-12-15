@@ -120,8 +120,3 @@ def _capture_screenshot(screenshot, name):
         file.write(screenshot)
     return final_path
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> b671c97 (ultimos cambios para actualizar framework y locadores)
